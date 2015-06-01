@@ -16,4 +16,4 @@ Standard Firmata is the base release.  Configurable Firmata contains extensions 
 
 * Firmware
   + [Standard Firmata] (https://github.com/firmata/arduino) - Also available from Arduino IDE
-  + [Configurable Firmata] (https://github.com/firmata/arduino/tree/configurable)
+  + [Configurable Firmata] (https://github.com/firmata/ConfigurableFirmata)
