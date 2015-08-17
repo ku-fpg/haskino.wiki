@@ -30,6 +30,7 @@ two byte sequence of (0x7D 0x5D).
 ## Command Type 
 
 ### Board Control Commands (0x2x)
+https://github.com/ku-fpg/kansas-amber/wiki/Board-Control-Commands
 
 | Command Type | Command Name    | Command Description |
 | :----------- |:----------------|:--------------------|
