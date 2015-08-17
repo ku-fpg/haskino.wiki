@@ -40,6 +40,7 @@ https://github.com/ku-fpg/kansas-amber/wiki/Board-Control-Commands
 | 0x13         | System Reset | Command a reset of the board |
 
 ### Board Status Commands (0x2x)
+https://github.com/ku-fpg/kansas-amber/wiki/Board-Status-Commands
 
 | Command Type | Command Name    | Command Description |
 | :----------- |:----------------|:--------------------|
