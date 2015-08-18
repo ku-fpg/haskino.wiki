@@ -18,6 +18,8 @@ __Fields__
 _Pin_ - Pin to write the digital value to.
 _Value_ - 0x00 - LOW, 0x01 - HIGH
 
+### Digital Responses
+
 #### Digital Response Read Pin
 | Cmd  | Value     |
 |------|-----------|
