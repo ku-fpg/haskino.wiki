@@ -80,8 +80,7 @@ https://github.com/ku-fpg/kansas-amber/wiki/I2C-Commands
 | Command Type | Command Name    | Command Description |
 | :----------- |:----------------|:--------------------|
 | 0x50         | I2C Read | Request a read of bytes from an I2C device |
-| 0x51         | I2C Read w/Register | Request a read of bytes from a specific register in an I2C device |
-| 0x52         | I2C Write  | Write bytes to an I2C device  |
+| 0x51         | I2C Write  | Write bytes to an I2C device  |
 | 0x58         | Response I2C Read| Response with the values from an I2C device |
 
 ### One Wire Commands (0x6x)
