@@ -64,6 +64,7 @@ https://github.com/ku-fpg/kansas-amber/wiki/Digital-Commands
 | 0x32         | Response Digital Read Pin | Response with the digital value of a pin |
 
 ### Analog Commands (0x4x)
+https://github.com/ku-fpg/kansas-amber/wiki/Analog-Commands
 
 | Command Type | Command Name    | Command Description |
 | :----------- |:----------------|:--------------------|
