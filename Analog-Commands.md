@@ -36,6 +36,8 @@ _Dur_ - Duration in Milliseconds, zero means play tone until notone command.
 __Fields__  
 _Pin_ - Pin to stop playing tone on.
 
+### Analog Commands
+
 #### Analog Response Read Pin
 | Cmd  | Value LSB | Value MSB |
 |------|-----------|-----------|
