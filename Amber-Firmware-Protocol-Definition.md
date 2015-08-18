@@ -55,6 +55,7 @@ https://github.com/ku-fpg/kansas-amber/wiki/Board-Status-Commands
 | 0x2C         | Response String | Response from the board with a string (Useful for debuging of the firmware code |
 
 ### Digital Commands (0x3x)
+https://github.com/ku-fpg/kansas-amber/wiki/Digital-Commands
 
 | Command Type | Command Name    | Command Description |
 | :----------- |:----------------|:--------------------|
