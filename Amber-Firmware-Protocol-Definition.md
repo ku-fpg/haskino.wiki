@@ -75,6 +75,7 @@ https://github.com/ku-fpg/kansas-amber/wiki/Analog-Commands
 | 0x48         | Response Analog Read| Response with the analog value of a pin |
 
 ### I2C Commands (0x5x)
+https://github.com/ku-fpg/kansas-amber/wiki/I2C-Commands
 
 | Command Type | Command Name    | Command Description |
 | :----------- |:----------------|:--------------------|
