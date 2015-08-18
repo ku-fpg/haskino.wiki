@@ -19,6 +19,8 @@ __Fields__
 _Addr_ - I2C Slave address to write to,
 _Values_ - n bytes to write to slave address
 
+### I2C Responses
+
 #### Response I2C Read
 | Cmd  | Values Byte 0 | ... | Values Byte n |
 |------|-----------|-------|-------|
