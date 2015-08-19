@@ -102,6 +102,7 @@ https://github.com/ku-fpg/kansas-amber/wiki/I2C-Commands
 | 0x9x         | TBD ||
 
 ### Scheduler Commands (0xAx)
+https://github.com/ku-fpg/kansas-amber/wiki/Scheduler-Commands
 
 | Command Type | Command Name    | Command Description |
 | :----------- |:----------------|:--------------------|
