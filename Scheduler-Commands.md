@@ -65,7 +65,7 @@ _None_
 #### Response Query Task
 | Cmd  | Size LSB | Size MSB | Length LSB | Length MSB |
 |------|----------|-------|-------|-------|
-| 0xA7 | 0xXX | 0xXX | 0xXX | 0xXX |
+| 0xA8 | 0xXX | 0xXX | 0xXX | 0xXX |
 
 | Pos LSB | Pos MSB |Millis Byte 0 LSB | Millis Byte 1 | Millis Byte 2 | Millis Byte 3 MSB|
 |----------|-------|-------|-------|-------|-------|
@@ -80,7 +80,7 @@ _Millis_ - Number of milliseconds, in board time, to start the task execution.
 #### Response Query All Tasks
 | Cmd  | Task IDs Byte 0 | ... | Task IDs Byte n |
 |------|-----------|-------|-------|
-| 0xA8 | 0xXX | ... | 0xXX |
+| 0xA9 | 0xXX | ... | 0xXX |
 
 __Fields__  
 _Task IDs_ - n bytes that list all of the created Task ID's
