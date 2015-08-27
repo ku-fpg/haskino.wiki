@@ -1,8 +1,8 @@
-# Amber Firmware Protocol Definition
+# Haskino Firmware Protocol Definition
 
 ## General Frame Format
 
-The Amber Firmware protocol uses the following frame format for messages
+The Haskino Firmware protocol uses the following frame format for messages
 between the host computer and the Arduino:
 
 | Frame Flag | Command Type  | Command Bytes | Checksum  | Frame Flag |
@@ -30,7 +30,7 @@ two byte sequence of (0x7D 0x5D).
 ## Command Type 
 
 ### Board Control Commands (0x2x)
-https://github.com/ku-fpg/kansas-amber/wiki/Board-Control-Commands
+https://github.com/ku-fpg/haskino/wiki/Board-Control-Commands
 
 | Command Type | Command Name    | Command Description |
 | :----------- |:----------------|:--------------------|
@@ -40,22 +40,22 @@ https://github.com/ku-fpg/kansas-amber/wiki/Board-Control-Commands
 | 0x13         | System Reset | Command a reset of the board |
 
 ### Board Status Commands (0x2x)
-https://github.com/ku-fpg/kansas-amber/wiki/Board-Status-Commands
+https://github.com/ku-fpg/haskino/wiki/Board-Status-Commands
 
 | Command Type | Command Name    | Command Description |
 | :----------- |:----------------|:--------------------|
-| 0x20         | Request Version | Request the Amber Firmware version from the board |
+| 0x20         | Request Version | Request the Haskino Firmware version from the board |
 | 0x21         | Request Type | Request the type of Arduino board from the board |
 | 0x22         | Request Micros | Request the number of microseconds elapsed since reboot of the board |
 | 0x23         | Request Millis | Request the number of milliseconds elapsed since reboot of the board |
-| 0x28         | Response Version | Response from board with the Amber Firmware version |
+| 0x28         | Response Version | Response from board with the Haskino Firmware version |
 | 0x29         | Response Type | Response from board with the type of Arduino board |
 | 0x2A         | Response Micros | Response from board with the number of microseconds elapsed since reboot of the board |
 | 0x2B         | Response Millis | Response from board with the number of milliseconds elapsed since reboot of the board |
 | 0x2C         | Response String | Response from the board with a string (Useful for debuging of the firmware code |
 
 ### Digital Commands (0x3x)
-https://github.com/ku-fpg/kansas-amber/wiki/Digital-Commands
+https://github.com/ku-fpg/haskino/wiki/Digital-Commands
 
 | Command Type | Command Name    | Command Description |
 | :----------- |:----------------|:--------------------|
@@ -64,7 +64,7 @@ https://github.com/ku-fpg/kansas-amber/wiki/Digital-Commands
 | 0x32         | Response Digital Read Pin | Response with the digital value of a pin |
 
 ### Analog Commands (0x4x)
-https://github.com/ku-fpg/kansas-amber/wiki/Analog-Commands
+https://github.com/ku-fpg/haskino/wiki/Analog-Commands
 
 | Command Type | Command Name    | Command Description |
 | :----------- |:----------------|:--------------------|
@@ -75,7 +75,7 @@ https://github.com/ku-fpg/kansas-amber/wiki/Analog-Commands
 | 0x48         | Response Analog Read| Response with the analog value of a pin |
 
 ### I2C Commands (0x5x)
-https://github.com/ku-fpg/kansas-amber/wiki/I2C-Commands
+https://github.com/ku-fpg/haskino/wiki/I2C-Commands
 
 | Command Type | Command Name    | Command Description |
 | :----------- |:----------------|:--------------------|
@@ -102,7 +102,7 @@ https://github.com/ku-fpg/kansas-amber/wiki/I2C-Commands
 | 0x9x         | TBD ||
 
 ### Scheduler Commands (0xAx)
-https://github.com/ku-fpg/kansas-amber/wiki/Scheduler-Commands
+https://github.com/ku-fpg/haskino/wiki/Scheduler-Commands
 
 | Command Type | Command Name    | Command Description |
 | :----------- |:----------------|:--------------------|
