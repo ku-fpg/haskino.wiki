@@ -12,7 +12,7 @@ We would like to translate this into the following Deep code:
     loopE $ do  
         a' <- digitalReadE (lit button1)  
         b' <- digitalReadE (lit button2)  
-        digitalWrite (lit led) (a' ||* b')  
+        digitalWriteE (lit led) (a' ||* b')  
 
 
 ## Desugar
@@ -23,8 +23,13 @@ We start by de-sugaring the do notation:
                 \b -> digitalWrite led (a || b)
 
 ## First set of rules
-### Apply "loop" Rule  
-  forall (m :: Arduino ()). loop m = loopE m
+The first set of transformations involves applying several GHC compiler rules.  The first 3 rules transform the shallow Haskino commands and procedures into their deep versions.
+### Apply "loop" Rule
+This is simple rule, which just changes the command:  
+
+    forall (m :: Arduino ()). loop m = loopE m
+
+After the rule application, our example is now:
 
     loopE $ digitalRead button1 >>= 
             \a -> digitalRead button2 >>=
@@ -32,11 +37,27 @@ We start by de-sugaring the do notation:
 
 ###Apply "digitalRead":
 
-    loopE $ rep <$> digitalReadE(abs(button1)) >>= 
-            (\a -> rep <$> digitalReadE(abs(button2)) >>=
-                (\b -> digitalWrite led (a || b)))
+This rule also does a shallow to deep command substitution, but requires applying a abs to the command parameters as well, to transform them into expressions.
+
+    forall (p :: Word8).
+    digitalRead p = rep_ <$> (digitalReadE $ abs_ p) 
+
+The example then becomes:  
+
+    loopE $ rep <$> digitalReadE(abs(button1)) >>=  
+            (\a -> rep <$> digitalReadE(abs(button2)) >>=  
+                (\b -> digitalWrite led (a || b)))  
 
 ###Apply "digitalWrite":
+
+This rule also does a shallow to deep command substitution, but requires applying a abs to the command parameters as well, to transform them into expressions.
+
+    forall (p :: Word8) (b :: Bool).  
+    digitalWrite p b  
+      =  
+    digitalWriteE (abs p) (abs b)  
+
+The example then becomes:  
 
     loopE $ rep <$> digitalReadE(abs(button1)) >>= 
             (\a -> rep <$> digitalReadE(abs(button2)) >>=
@@ -44,11 +65,29 @@ We start by de-sugaring the do notation:
 
 ###Apply "abs-push-or"
 
+This rule 
+
+    forall (b1 :: Bool) (b2 :: Bool).
+    abs_ (b1 || b2)
+      =
+    (abs_ b1) ||* (abs_ b2)
+
+The example then becomes:  
+
     loopE $ rep <$> digitalReadE(abs(button1)) >>= 
             (\a -> rep <$> digitalReadE(abs(button2)) >>=
-                (\b -> digitalWriteE (abs(led)) ((abs(a) || abs(b)))))
+                (\b -> digitalWriteE (abs(led)) ((abs(a) ||* abs(b)))))
 
 ###Apply "rep-3rd-monad":
+
+This rule 
+
+    forall (f :: Arduino (Expr Bool)) (k :: Bool -> Arduino b).
+    rep_ <$> f >>= k 
+      =
+    f >>= k . rep_
+
+The example then becomes:  
 
     loopE $ digitalReadE(abs(button1)) >>= 
             (\a -> digitalReadE(abs(button2)) >>=
@@ -70,6 +109,15 @@ We start by de-sugaring the do notation:
 
 ## Second set of rules
 ###Apply "abs-rep-fuse"
+
+This rule 
+
+    forall x.
+    abs_(rep_(x))
+      =
+    x
+
+The example then becomes:  
 
     loopE $ digitalReadE(abs(button1)) >>= 
             \a' -> digitalReadE(abs(button2)) >>=
