@@ -1,6 +1,7 @@
 #Conditionals Goal
 
-Similar to the general rewrite rules described on the Rewrite steps page
+Similar to the general rewrite rules described on the 
+[Rewrite steps page](https://github.com/ku-fpg/haskino/wiki/Rewrite-Steps)
 we would also like our compiler plug in to transform the following Haskino
 program which contains a Haskell conditional:
 
