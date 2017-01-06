@@ -100,9 +100,9 @@ The example then becomes:
 We would like to apply a rule like the following, but it is not possible with GHC's compiler rules.  To do so, we will need to add a plugin pass to do the transformation.:
 
     forall (f :: Arduino a).
-    (\x -> f).rep
+    (\x -> F[x]).rep
       =
-    (\x' -> let x=rep(x') in f)
+    (\x' -> let x=rep(x') in F[x])
 
 After applying the parameter change/let transformation, the example becomes:
 
