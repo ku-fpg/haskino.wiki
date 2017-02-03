@@ -55,7 +55,7 @@ conditional:
     forall (b :: Bool) (t :: Arduino ()) (e :: Arduino ()).
     ifThenElse b t e
       =
-    ifThenElseE (abs b) t e
+    ifThenElseE (rep b) t e
 
 And one to push the abs from the outside of the not operation into 
 the inside, while changing the or operation from the Bool 
@@ -64,5 +64,5 @@ to the Expr Bool operation.
     forall (b :: Bool).
     not b
       =
-    notB (abs b)
+    notB (rep b)
 
