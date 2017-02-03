@@ -37,55 +37,55 @@ After the rule application, our example is now:
 
 ###Apply "digitalRead":
 
-This rule also does a shallow to deep procdure substitution, but requires applying a abs to the procedure parameter to transform it into an expression, and a rep to the result of the procedure to transform it from an expression back to a literal.
+This rule also does a shallow to deep procdure substitution, but requires applying a rep to the procedure parameter to transform it into an expression, and a abs to the result of the procedure to transform it from an expression back to a literal.
 
     forall (p :: Word8).
-    digitalRead p = rep <$> (digitalReadE $ abs p) 
+    digitalRead p = abs <$> (digitalReadE $ rep p) 
 
 The example then becomes:  
 
-    loopE $ rep <$> digitalReadE(abs(button1)) >>=  
-            (\a -> rep <$> digitalReadE(abs(button2)) >>=  
+    loopE $ abs <$> digitalReadE(rep(button1)) >>=  
+            (\a -> abs <$> digitalReadE(rep(button2)) >>=  
                 (\b -> digitalWrite led (a || b)))  
 
 ###Apply "digitalWrite":
 
-This rule also does a shallow to deep command substitution, but requires applying a abs to the command parameters as well, to transform them into expressions.
+This rule also does a shallow to deep command substitution, but requires applying a rep to the command parameters as well, to transform them into expressions.
 
     forall (p :: Word8) (b :: Bool).  
     digitalWrite p b  
       =  
-    digitalWriteE (abs p) (abs b)  
+    digitalWriteE (rep p) (rep b)  
 
 The example then becomes:  
 
-    loopE $ rep <$> digitalReadE(abs(button1)) >>= 
-            (\a -> rep <$> digitalReadE(abs(button2)) >>=
-                (\b -> digitalWriteE (abs(led)) (abs(a || b))))
+    loopE $ abs <$> digitalReadE(rep(button1)) >>= 
+            (\a -> abs <$> digitalReadE(rep(button2)) >>=
+                (\b -> digitalWriteE (rep(led)) (rep(a || b))))
 
-###Apply "abs-push-or"
+###Apply "rep-push-or"
 
-This rule pushes the abs from the outside of the or operation into the individual components, while changing the or operation from the Bool to the Expr Bool operation.
+This rule pushes the rep from the outside of the or operation into the individual components, while changing the or operation from the Bool to the Expr Bool operation.
 
     forall (b1 :: Bool) (b2 :: Bool).
-    abs (b1 || b2)
+    rep (b1 || b2)
       =
-    (abs b1) ||* (abs b2)
+    (rep b1) ||* (rep b2)
 
 The example then becomes:  
 
-    loopE $ rep <$> digitalReadE(abs(button1)) >>= 
-            (\a -> rep <$> digitalReadE(abs(button2)) >>=
-                (\b -> digitalWriteE (abs(led)) ((abs(a) ||* abs(b)))))
+    loopE $ abs <$> digitalReadE(rep(button1)) >>= 
+            (\a -> abs <$> digitalReadE(rep(button2)) >>=
+                (\b -> digitalWriteE (rep(led)) ((rep(a) ||* rep(b)))))
 
 ###Apply "rep-3rd-monad":
 
-This rule applies the 3rd monad rule to move the rep from outside to bind to being composed with the continuation.
+This rule applies the 3rd monad rule to move the abs from outside to bind to being composed with the continuation.
 
     forall (f :: Arduino (Expr Bool)) (k :: Bool -> Arduino b).
-    rep <$> f >>= k 
+    abs <$> f >>= k 
       =
-    f >>= k . rep
+    f >>= k . abs
 
 The example then becomes:  
 
@@ -100,38 +100,38 @@ The example then becomes:
 We would like to apply a rule like the following, but it is not possible with GHC's compiler rules.  To do so, we will need to add a plugin pass to do the transformation.:
 
     forall (f :: Arduino a).
-    (\x -> F[x]).rep
+    (\x -> F[x]).abs
       =
-    (\x' -> let x=rep(x') in F[x])
+    (\x' -> let x=abs(x') in F[x])
 
 After applying the parameter change/let transformation, the example becomes:
 
-    loopE $ digitalReadE(abs(button1)) >>= 
-            (\a' -> let a=rep(a') in digitalReadE(abs(button2)) >>=
-                (\b' -> let b=rep(b') in digitalWriteE (abs(led)) ((abs(a) ||* abs(b)))))
+    loopE $ digitalReadE(rep(button1)) >>= 
+            (\a' -> let a=abs(a') in digitalReadE(rep(button2)) >>=
+                (\b' -> let b=abs(b') in digitalWriteE (rep(led)) ((rep(a) ||* rep(b)))))
 
 ###Apply "Let Elimination":
 
-A second transformation that cannot be done with GHC rules is to eliminate the rep, substituting rep(x') for x in the function body.  This may be able to be done by the GHC simplifier pass, or it may need to be combined with the plugin pass for the transformation above.  
+A second transformation that cannot be done with GHC rules is to eliminate the abs, substituting abs(x') for x in the function body.  This may be able to be done by the GHC simplifier pass, or it may need to be combined with the plugin pass for the transformation above.  
 
 After applying the let elimination, the example becomes:
 
-    loopE $ digitalReadE(abs(button1)) >>= 
-            (\a' -> digitalReadE(abs(button2)) >>=
-                (\b' -> digitalWriteE (abs(led)) ((abs(rep(a')) ||* abs(rep(b'))))))
+    loopE $ digitalReadE(rep(button1)) >>= 
+            (\a' -> digitalReadE(rep(button2)) >>=
+                (\b' -> digitalWriteE (rep(led)) ((rep(abs(a')) ||* rep(abs(b'))))))
 
 ## Second set of rules
-###Apply "abs-rep-fuse"
+###Apply "rep-abs-fuse"
 
-Finally, after applying the plugin based transformations, one other rule based transformation is required.  It is an abs rep fuse rule which eliminates the abs rep combinations. 
+Finally, after applying the plugin based transformations, one other rule based transformation is required.  It is an rep abs fuse rule which eliminates the rep abs combinations. 
 
     forall x.
-    abs(rep(x))
+    rep(abs(x))
       =
     x
 
 The example then becomes the final desired deep form:  
 
-    loopE $ digitalReadE(abs(button1)) >>= 
-            \a' -> digitalReadE(abs(button2)) >>=
-                \b' -> digitalWriteE abs(led) (a' ||* b')
+    loopE $ digitalReadE(rep(button1)) >>= 
+            \a' -> digitalReadE(rep(button2)) >>=
+                \b' -> digitalWriteE rep(led) (a' ||* b')
